@@ -24,7 +24,7 @@
   g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(P,0,'p');g.vertexAttribPointer(g.getAttribLocation(P,'p'),2,g.FLOAT,false,0,0);
   const U=n=>g.getUniformLocation(P,n),tx=(i,m,n)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,g.createTexture());for(const k of[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,k,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,m);g.uniform1i(U(n),i)};
   const o={s,c,im,ok:0};c.addEventListener('webglcontextlost',e=>{e.preventDefault();o.ok=0;c.style.opacity=0});
-  const K=new Image();K.src='img/l/s'+id[1]+'_k.webp?v=29';
+  const K=new Image();K.src='img/l/s'+id[1]+'_k.webp?v=30';
   Promise.all([K.decode(),im.decode()]).then(()=>{tx(0,im,'a');tx(1,K,'k');g.uniform1f(U('g'),G[s.id]||1);
    const fs=1920/1072,cw=im.naturalWidth/im.naturalHeight/fs;                                   // телефонный снимок — вырез полного кадра
    o.fit=()=>{const b=im.getBoundingClientRect();if(!b.width)return;const D=Math.min(devicePixelRatio||1,small?1.5:1.25),W=Math.round(b.width*D),H=Math.round(b.height*D);if(c.width!==W||c.height!==H){c.width=W;c.height=H;g.viewport(0,0,W,H)}
