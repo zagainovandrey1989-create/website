@@ -307,6 +307,9 @@ function mount(box,cfg){
   const lin=(n)=>{const t=loader.load(cfg.tex+n+sfx+'.webp');return t};
   const black=new T.DataTexture(new Uint8Array([0,0,0,255]),1,1);
 
+  // небо: Млечный Путь, по размеру окна без растяжения
+  const sky=loader.load('img/l/space.webp?v=29',()=>{fitSky();scene.background=sky});sky.encoding=T.sRGBEncoding;
+  const fitSky=()=>{const im=sky.image;if(!im)return;const a=(W()/H())/(im.width/im.height);if(a<1){sky.repeat.set(a,1);sky.offset.set((1-a)*.62,0)}else{sky.repeat.set(1,1/a);sky.offset.set(0,(1-1/a)*.5)}};
   // stars
   {const n=MOBILE?900:1800,g=new T.BufferGeometry(),p=new Float32Array(n*3),c=new Float32Array(n*3);
    for(let i=0;i<n;i++){const u=Math.random()*2-1,a=Math.random()*6.283,r=220+Math.random()*120;const s=Math.sqrt(1-u*u);
@@ -480,7 +483,7 @@ function mount(box,cfg){
     renderer.render(scene,cam)}
   function start(){if(running)return;running=true;last=performance.now();raf=requestAnimationFrame(frame)}
   function stop(){running=false;cancelAnimationFrame(raf)}
-  function resize(){cam.aspect=W()/H();cam.updateProjectionMatrix();renderer.setSize(W(),H())}
+  function resize(){cam.aspect=W()/H();cam.updateProjectionMatrix();renderer.setSize(W(),H());fitSky()}
   addEventListener('resize',resize);
   document.addEventListener('visibilitychange',()=>document.hidden?stop():(cfg.isActive?.()!==false&&start()));
   addEventListener('keydown',e=>{if(e.key==='Escape'&&focus)setFocus(null)});
